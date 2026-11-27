@@ -495,9 +495,9 @@ def get_compatible_breeding_types(breed_prediction, breeding_goal='balanced'):
 
 @app.context_processor
 def inject_runtime_flags():
-    """Expose runtime flags (like token availability) to templates."""
+    """Expose runtime flags (like API key availability) to templates."""
     return {
-        'hf_token_configured': bool(os.getenv('HF_API_TOKEN'))
+        'ai_key_configured': bool(os.getenv('GEMINI_API_KEY'))
     }
 
 @app.route('/', methods=['GET', 'POST'])

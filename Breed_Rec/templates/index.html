@@ -3989,10 +3989,10 @@
                 <div class="panel-body">
                     <p class="form-note" data-i18n="form_note">For best output, upload a bright side-profile image with the animal body fully visible and minimal background clutter.</p>
 
-                    {% if not hf_token_configured %}
+                    {% if not ai_key_configured %}
                     <div class="warning" id="hf-token-warning">
                         <div class="warning-text">
-                            <strong data-i18n="recommended_setup">Recommended Setup:</strong> <span data-i18n="token_warning">HF_API_TOKEN is not configured. The app can still run in free anonymous mode, but adding a token improves reliability and avoids API limits.</span>
+                            <strong data-i18n="recommended_setup">Recommended Setup:</strong> <span data-i18n="token_warning">GEMINI_API_KEY is not configured. AI breed recognition needs this key to work; without it only a rough measurement-based estimate is possible.</span>
                         </div>
                         <button type="button" class="warning-close" id="hf-token-warning-close" aria-label="Dismiss recommendation" data-i18n-aria-label="dismiss_recommendation">&times;</button>
                     </div>
@@ -4575,7 +4575,7 @@
                 upload_heading: "Upload And Analyze",
                 form_note: "For best output, upload a bright side-profile image with the animal body fully visible and minimal background clutter.",
                 recommended_setup: "Recommended Setup:",
-                token_warning: "HF_API_TOKEN is not configured. The app can still run in free anonymous mode, but adding a token improves reliability and avoids API limits.",
+                token_warning: "GEMINI_API_KEY is not configured. AI breed recognition needs this key to work; without it only a rough measurement-based estimate is possible.",
                 select_image: "Select animal image",
                 no_file: "No file selected",
                 selected_file: "Selected:",
@@ -4652,7 +4652,7 @@
                 upload_heading: "अपलोड करें और विश्लेषण करें",
                 form_note: "बेहतर परिणाम के लिए, पशु की पूरी बॉडी दिखने वाली उजली साइड-प्रोफाइल छवि अपलोड करें और बैकग्राउंड कम रखें।",
                 recommended_setup: "सुझाया गया सेटअप:",
-                token_warning: "HF_API_TOKEN कॉन्फ़िगर नहीं है। ऐप फ्री अनाम मोड में चल सकता है, लेकिन टोकन जोड़ने से विश्वसनीयता बढ़ती है और API सीमा से बचाव होता है।",
+                token_warning: "GEMINI_API_KEY कॉन्फ़िगर नहीं है। ऐप फ्री अनाम मोड में चल सकता है, लेकिन टोकन जोड़ने से विश्वसनीयता बढ़ती है और API सीमा से बचाव होता है।",
                 select_image: "पशु की छवि चुनें",
                 no_file: "कोई फ़ाइल चयनित नहीं",
                 selected_file: "चयनित:",
@@ -4727,7 +4727,7 @@
                 upload_heading: "अपलोड करा आणि विश्लेषण करा",
                 form_note: "सर्वोत्तम परिणामासाठी, प्राण्याचे पूर्ण शरीर दिसणारी उजळ साइड-प्रोफाइल प्रतिमा अपलोड करा आणि पार्श्वभूमी कमीत कमी ठेवा.",
                 recommended_setup: "शिफारस केलेली सेटअप:",
-                token_warning: "HF_API_TOKEN कॉन्फिगर केलेले नाही. ॲप मोफत अनामिक मोडमध्ये चालू शकते, पण टोकन जोडल्यास विश्वसनीयता वाढते आणि API मर्यादा टाळता येतात.",
+                token_warning: "GEMINI_API_KEY कॉन्फिगर केलेले नाही. ॲप मोफत अनामिक मोडमध्ये चालू शकते, पण टोकन जोडल्यास विश्वसनीयता वाढते आणि API मर्यादा टाळता येतात.",
                 select_image: "प्राण्याची प्रतिमा निवडा",
                 no_file: "कोणतीही फाइल निवडलेली नाही",
                 selected_file: "निवडलेली:",
@@ -4802,7 +4802,7 @@
                 upload_heading: "பதிவேற்று மற்றும் பகுப்பாய்வு செய்",
                 form_note: "சிறந்த முடிவிற்காக, விலங்கின் முழு உடலும் தெளிவாக தெரியும் பக்கவாட்டு படத்தை பதிவேற்றவும்.",
                 recommended_setup: "பரிந்துரைக்கப்பட்ட அமைப்பு:",
-                token_warning: "HF_API_TOKEN அமைக்கப்படவில்லை. பயன்பாடு இலவச அநாமதேய முறையில் இயங்கும், ஆனால் டோக்கன் சேர்த்தால் நம்பகத்தன்மை உயரும் மற்றும் API வரம்புகளைத் தவிர்க்கலாம்.",
+                token_warning: "GEMINI_API_KEY அமைக்கப்படவில்லை. பயன்பாடு இலவச அநாமதேய முறையில் இயங்கும், ஆனால் டோக்கன் சேர்த்தால் நம்பகத்தன்மை உயரும் மற்றும் API வரம்புகளைத் தவிர்க்கலாம்.",
                 select_image: "விலங்கு படத்தை தேர்வுசெய்க",
                 no_file: "கோப்பு தேர்வு செய்யப்படவில்லை",
                 selected_file: "தேர்ந்தெடுக்கப்பட்டது:",
@@ -4877,7 +4877,7 @@
                 upload_heading: "అప్‌లోడ్ చేసి విశ్లేషించండి",
                 form_note: "మంచి ఫలితాల కోసం జంతువు మొత్తం శరీరం కనిపించే సైడ్-ప్రొఫైల్ చిత్రాన్ని అప్‌లోడ్ చేయండి.",
                 recommended_setup: "సిఫార్సు చేసిన సెటప్:",
-                token_warning: "HF_API_TOKEN సెటప్ చేయలేదు. యాప్ ఉచిత అనామక మోడ్‌లో నడుస్తుంది, కానీ టోకెన్ జోడిస్తే విశ్వసనీయత మెరుగవుతుంది మరియు API పరిమితులను తప్పించవచ్చు.",
+                token_warning: "GEMINI_API_KEY సెటప్ చేయలేదు. యాప్ ఉచిత అనామక మోడ్‌లో నడుస్తుంది, కానీ టోకెన్ జోడిస్తే విశ్వసనీయత మెరుగవుతుంది మరియు API పరిమితులను తప్పించవచ్చు.",
                 select_image: "జంతువు చిత్రాన్ని ఎంచుకోండి",
                 no_file: "ఏ ఫైల్ ఎంపిక చేయలేదు",
                 selected_file: "ఎంపిక చేసినది:",
@@ -4952,7 +4952,7 @@
                 upload_heading: "അപ്‌ലോഡ് ചെയ്ത് വിശകലനം ചെയ്യുക",
                 form_note: "മികച്ച ഫലത്തിനായി മൃഗത്തിന്റെ മുഴുവൻ ശരീരം കാണുന്ന സൈഡ്-പ്രൊഫൈൽ ചിത്രം അപ്‌ലോഡ് ചെയ്യുക.",
                 recommended_setup: "ശുപാർശ ചെയ്ത സജ്ജീകരണം:",
-                token_warning: "HF_API_TOKEN ക്രമീകരിച്ചിട്ടില്ല. ആപ്പ് സൗജന്യ അനാമിക മോഡിൽ പ്രവർത്തിക്കും, എന്നാൽ ടോക്കൺ ചേർത്താൽ വിശ്വാസ്യത കൂടുകയും API പരിധികൾ ഒഴിവാക്കുകയും ചെയ്യും.",
+                token_warning: "GEMINI_API_KEY ക്രമീകരിച്ചിട്ടില്ല. ആപ്പ് സൗജന്യ അനാമിക മോഡിൽ പ്രവർത്തിക്കും, എന്നാൽ ടോക്കൺ ചേർത്താൽ വിശ്വാസ്യത കൂടുകയും API പരിധികൾ ഒഴിവാക്കുകയും ചെയ്യും.",
                 select_image: "മൃഗത്തിന്റെ ചിത്രം തിരഞ്ഞെടുക്കുക",
                 no_file: "ഫയൽ തിരഞ്ഞെടുക്കപ്പെട്ടിട്ടില്ല",
                 selected_file: "തിരഞ്ഞെടുത്തത്:",
@@ -5062,7 +5062,7 @@
                 upload_heading: "અપલોડ કરો અને વિશ્લેષણ કરો",
                 form_note: "સૌથી સારું પરિણામ માટે, પ્રાણીનું શરીર સંપૂર્ણ દેખાતું હોય એવી તેજસ્વી બાજુ-પ્રોફાઇલ છબી અપલોડ કરો અને પૃષ્ઠભૂમિ ઓછી રાખો.",
                 recommended_setup: "ભલામણ કરેલ સેટઅપ:",
-                token_warning: "HF_API_TOKEN ગોઠવેલ નથી. એપ મફત અજ્ઞાત મોડમાં ચાલી શકે છે, પરંતુ ટોકન ઉમેરવાથી વિશ્વસનીયતા વધે છે અને API મર્યાદાઓથી બચી શકાય છે.",
+                token_warning: "GEMINI_API_KEY ગોઠવેલ નથી. એપ મફત અજ્ઞાત મોડમાં ચાલી શકે છે, પરંતુ ટોકન ઉમેરવાથી વિશ્વસનીયતા વધે છે અને API મર્યાદાઓથી બચી શકાય છે.",
                 select_image: "પ્રાણીની છબી પસંદ કરો",
                 no_file: "કોઈ ફાઇલ પસંદ કરવામાં આવી નથી",
                 goal_label: "સંવર્ધન ધ્યેય પસંદગી",

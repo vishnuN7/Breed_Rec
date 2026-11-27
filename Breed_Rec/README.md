@@ -27,7 +27,7 @@ The system accepts a cattle or buffalo image, extracts visual features, validate
 
 This project combines:
 
-- AI inference via Hugging Face Inference Router.
+- AI inference via the Google Gemini API (one vision call for livestock check + breed).
 - OpenCV contour-based image measurements.
 - Confidence-aware logic to reduce unsafe predictions.
 - Farm objective tagging for these goals:
@@ -60,8 +60,7 @@ It supports both browser-based interaction and programmatic API integration.
 
 - Backend: Flask
 - CV/Image: OpenCV, Pillow, NumPy
-- AI Inference: requests + Hugging Face Inference Router
-- Optional DL libs available in dependencies: PyTorch, torchvision
+- AI Inference: requests + Google Gemini API
 - Testing: unittest (pytest compatible if installed)
 
 ## Project Structure
@@ -71,7 +70,7 @@ Breed_Rec/
 |- src/
 |  |- __init__.py
 |  |- main.py                # Flask routes, response shaping, breed metadata/guidance
-|  |- classifier.py          # AI calls, species checks, confidence gating, fallback estimation
+|  |- classifier.py          # Gemini call, species/breed checks, confidence gating, fallback estimation
 |  \- image_processor.py     # OpenCV contour-based measurement extraction
 |- templates/
 |  \- index.html             # Frontend upload and results UI
@@ -103,13 +102,13 @@ Breed_Rec/
 
 ### 3. Livestock verification
 
-- `verify_livestock_image(...)` queries AI model and checks top livestock confidence.
-- If confidence is below threshold, request is rejected with explicit message.
+- `analyze_image(...)` sends the image to Gemini once and gets back a structured answer (is it cattle/buffalo, species, breed, confidences).
+- If it is not livestock, or species confidence is below threshold, the request is rejected with an explicit message.
 
 ### 4. Breed prediction
 
-- `classify_breed_ai(...)` attempts AI breed mapping.
-- If confidence is high enough, AI result is returned.
+- The breed comes from the same Gemini answer, restricted to the breeds in `CATTLE_BREEDS` / `BUFFALO_BREEDS`.
+- If breed confidence is high enough, the AI result is returned; a low-confidence breed is downgraded to the species label.
 - If AI confidence is low or unavailable, fallback estimation can be used depending on verification quality.
 
 ### 5. Guidance enrichment
@@ -131,7 +130,8 @@ Breed_Rec/
 ### Prerequisites
 
 - Python 3.9+
-- Internet access for AI inference endpoints
+- Internet access to the Gemini API
+- A Gemini API key (free from https://aistudio.google.com)
 
 ### 1. Clone
 
@@ -164,15 +164,19 @@ pip install -r requirements.txt
 
 ## Configuration
 
-### Optional environment variable
+### Environment variables
 
-`HF_API_TOKEN` improves reliability for Hugging Face inference access.
+`GEMINI_API_KEY` (required for AI analysis). Without it the app falls back to rough measurement-only estimates.
+
+`GEMINI_MODEL` (optional) a model id, or a comma-separated list tried in order when a model is unknown or rate-limited. Default: `gemini-3.5-flash-lite,gemini-3.8-flash`.
 
 Windows PowerShell (session only):
 
 ```powershell
-$env:HF_API_TOKEN="your_token_here"
+$env:GEMINI_API_KEY="your_key_here"
 ```
+
+On Render: add `GEMINI_API_KEY` under Environment, then redeploy.
 
 ### Runtime defaults
 
@@ -325,9 +329,9 @@ python -m pytest tests/test_classification.py
 
 ### AI inference failures or weak confidence
 
-- Set `HF_API_TOKEN`.
+- Check `GEMINI_API_KEY` is set and valid (see the app logs for the Gemini error).
+- Free-tier quota may be used up (HTTP 429); wait for the reset or enable billing on the Google project.
 - Check internet connectivity.
-- Retry after short delay (model loading / rate limits can happen).
 
 ### Weak measurements or unstable fallback
 
@@ -338,7 +342,8 @@ python -m pytest tests/test_classification.py
 ## Limitations
 
 - Contour-based measurements are heuristic and not biometric-grade.
-- Breed prediction depends on generic image model labels, not a custom livestock-only model.
+- Breed prediction comes from a general-purpose vision model, not a custom livestock-only model; its confidence scores are self-reported and not rigorously calibrated.
+- Uploaded images are sent to Google's Gemini API; on the free tier Google may use them to improve its products.
 - Lighting, angle, occlusion, and background heavily affect output quality.
 - Results should support farm decisions, not replace veterinary or breeding expert assessment.
 
